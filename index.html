@@ -422,7 +422,7 @@ Object.assign(STR.en,{unvT:'Unverified data.',unv:'This class data was taken dir
 const EXPERT=false;const history=[];let tab=0,open=false,armed=0,hover=0,toast=0;
 function say(t){$('msg').textContent=t;clearTimeout(toast);if(t)toast=setTimeout(()=>$('msg').textContent='',3500)}
 const encode=()=>S.map(s=>lv[s.id].toString(36)+(ex[s.id]?'+':'')).join('.');
-function decode(str){const a=str.trim().split('.'),m={},x={};a.forEach((v,i)=>{if(S[i]){m[S[i].id]=parseInt(v,36);if(v.endsWith('+')&&S[i].expert&&m[S[i].id]===S[i].cap)x[S[i].id]=true}});
+function decode(str){const a=str.trim().split('.'),m={},x={};a.forEach((v,i)=>{if(S[i]){m[S[i].id]=Math.min(parseInt(v,36),S[i].cap);if(v.endsWith('+')&&S[i].expert&&m[S[i].id]===S[i].cap)x[S[i].id]=true}});
  if(a.length!==S.length||Object.values(m).some(Number.isNaN)||problem(m))return false;lv=m;ex=x;return true}
 function snapshot(){history.push(encode());if(history.length>100)history.shift()}
 const requirement=s=>[T().needSp(s.name,s.need),...s.par.map(([p,l])=>T().needSk(s.name,byId[p].name,l)+orUlt(s))];
